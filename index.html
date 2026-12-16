@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEGURANÇA (GitHub Pages não permite cabeçalhos HTTP, então ficam em <meta>).
+         Política de conteúdo: só carrega o que o site realmente usa.
+           - scripts, estilos, imagens e vídeo: apenas arquivos do próprio site
+           - estilos de fonte: fonts.googleapis.com | arquivos de fonte: fonts.gstatic.com
+           - Google Maps: o botão "Abrir no Google Maps" é só um link (não precisa de permissão).
+             A linha frame-src fica liberada apenas caso um dia se embuta o mapa com <iframe>.
+         Se adicionar um recurso novo (analytics, outro CDN, outra fonte), inclua o endereço dele aqui,
+         senão o navegador bloqueia. O erro aparece no Console (F12) como "Refused to load...". -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src https://www.google.com/maps/; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <meta name="keywords" content="salão de beleza, barbearia, corte masculino, corte feminino, Brasília, DF">
+    <meta name="author" content="Equipe Salão do Trabalhador">
+    <meta name="description" content="Salão de Beleza do Trabalhador: cortes masculinos e femininos com preço justo, desde 2014. Atendimento por ordem de chegada, sem hora marcada.">
+    <title>Salão de Beleza do Trabalhador</title>
+
+    <meta name="theme-color" content="#162033">
+
+    <!-- Ícones da aba do navegador e da tela inicial do celular -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Prévia ao compartilhar o link (WhatsApp, Telegram, Instagram, Facebook, X).
+         Os endereços precisam ser completos (https://...), o WhatsApp não lê caminho relativo.
+         Se o site mudar de endereço (domínio próprio), troque
+         https://salaodotrabalhador.github.io/ em todos os locais abaixo
+         (canonical, og:url, og:image, twitter:image e JSON-LD). -->
+    <link rel="canonical" href="https://salaodotrabalhador.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Salão de Beleza do Trabalhador">
+    <meta property="og:url" content="https://salaodotrabalhador.github.io/">
+    <meta property="og:title" content="Salão de Beleza do Trabalhador - Corte masculino R$ 25,00">
+    <meta property="og:description" content="Cortes masculinos e femininos com preço justo desde 2014. Sem hora marcada, por ordem de chegada. Asa Norte, Brasília - DF.">
+    <meta property="og:image" content="https://salaodotrabalhador.github.io/img/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://salaodotrabalhador.github.io/img/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo do Salão de Beleza do Trabalhador e o preço do corte masculino: R$ 25,00">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Salão de Beleza do Trabalhador - Corte masculino R$ 25,00">
+    <meta name="twitter:description" content="Cortes masculinos e femininos com preço justo desde 2014. Sem hora marcada. Asa Norte, Brasília - DF.">
+    <meta name="twitter:image" content="https://salaodotrabalhador.github.io/img/og-image.jpg">
+
+    <!-- Dados para o Google entender que é um negócio local.
+         MANUTENÇÃO: telefone, endereço, faixa de preço e horários abaixo precisam
+         bater com o que aparece na página (tabela de preços e seção "Horários e Local"). -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HairSalon",
+      "name": "Salão de Beleza do Trabalhador",
+      "description": "Cortes masculinos e femininos com preço justo desde 2014, por ordem de chegada.",
+      "foundingDate": "2014",
+      "telephone": "+55-61-99878-9868",
+      "priceRange": "R$ 25 - R$ 50",
+      "paymentAccepted": "Cartão, Pix",
+      "image": "https://salaodotrabalhador.github.io/img/og-image.jpg",
+      "url": "https://salaodotrabalhador.github.io/",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "SCLRN 706, Bloco D, Loja 17",
+        "addressLocality": "Brasília",
+        "addressRegion": "DF",
+        "addressCountry": "BR"
+      },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "19:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "18:00" }
+      ]
+    }
+    </script>
+
+    <!-- Fontes (Google Fonts) e folha de estilos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== 1. CABEÇALHO E MENU (o menu do celular é controlado pelo script.js) ===== -->
+    <header class="topo" id="topo">
+        <nav class="menu">
+            <a class="logo" href="#inicio">
+                <img class="logo-img" src="img/logo.webp" alt="Logo do Salão de Beleza do Trabalhador" width="48" height="46">
+                <span class="logo-texto">
+                    <small>Salão de Beleza do</small>
+                    <strong>Trabalhador</strong>
+                </span>
+            </a>
+
+            <ul class="menu-lista" id="menuLista">
+                <li><a href="#salao">O Salão</a></li>
+                <li><a href="#servicos">Serviços e Preços</a></li>
+                <li><a href="#video">Vídeo</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#local">Horários e Local</a></li>
+            </ul>
+
+            <a class="menu-zap" href="https://wa.me/5561998789868?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20sal%C3%A3o." target="_blank" rel="noopener noreferrer">
+                WhatsApp
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuLista">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== 2. HERO: logo, preço do corte e status aberto/fechado (texto do status vem do script.js) ===== -->
+        <section class="hero" id="inicio">
+            <h1 class="sr-only">Salão de Beleza do Trabalhador — Barbearia na Asa Norte, Brasília</h1>
+
+
+            <div class="placa">
+                <div class="placa-logo">
+                    <img src="img/logo.webp" srcset="img/logo.webp 640w, img/logo-1044.webp 1044w" sizes="(min-width: 1500px) 17vw, 300px" width="640" height="618" decoding="async" alt="Logo Salão de Beleza do Trabalhador - Desde 2014">
+                </div>
+                <div class="placa-centro">
+
+                    <img class="placa-preco-img" src="img/25.webp" width="1066" height="476" decoding="async" alt="Corte masculino R$ 25,00">
+                    <p class="placa-pagamento">Aceitamos cartão e Pix</p>
+                    <p class="status" id="statusSalao" aria-live="polite">
+                        <span class="status-linha">
+                            <span class="status-bolinha"></span>
+                            <span id="statusTexto">Conferindo horário...</span>
+                        </span>
+                        <span class="status-extra" id="statusExtra"></span>
+                    </p>
+                </div>
+                <div class="placa-foto">
+                    <div class="placa-espelho">
+                        <img src="img/cliente.webp" srcset="img/cliente.webp 640w, img/cliente-896.webp 896w" sizes="(min-width: 1500px) 15vw, 300px" width="640" height="781" decoding="async" alt="Proprietário do salão sorrindo e apontando para o preço do corte">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Faixa do barbeiro: listras e palavras correm para o lado (enfeite; os serviços completos estão mais abaixo).
+             A lista aparece duas vezes de propósito: é isso que faz a faixa emendar sem buraco. Ao mudar uma, mude a outra. -->
+        <div class="faixa-barbeiro" aria-hidden="true">
+            <div class="faixa-trilho">
+                <ul class="faixa-grupo">
+                    <li>Corte masculino</li>
+                    <li>Corte feminino</li>
+                    <li>Degradê</li>
+                    <li>Social</li>
+                    <li>Navalhado</li>
+                    <li>Barba</li>
+                    <li>Sem hora marcada</li>
+                    <li>Cartão e Pix</li>
+                    <li>Cortesia da casa</li>
+                    <li>Desde 2014</li>
+                    <li>Ambiente climatizado</li>
+                </ul>
+                <ul class="faixa-grupo">
+                    <li>Corte masculino</li>
+                    <li>Corte feminino</li>
+                    <li>Degradê</li>
+                    <li>Social</li>
+                    <li>Navalhado</li>
+                    <li>Barba</li>
+                    <li>Sem hora marcada</li>
+                    <li>Cartão e Pix</li>
+                    <li>Cortesia da casa</li>
+                    <li>Desde 2014</li>
+                    <li>Ambiente climatizado</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== 3. O SALÃO (história) ===== -->
+        <section class="secao papel" id="salao">
+            <header class="secao-titulo">
+                <p class="rabisco">conheça nossa história</p>
+                <h2>Um salão feito para quem valoriza bom atendimento e honestidade</h2>
+            </header>
+            <div class="historia">
+                <figure class="polaroide">
+                    <img src="img/dono.webp" srcset="img/dono.webp 720w, img/dono-992.webp 992w" sizes="(min-width: 1500px) 18vw, (max-width: 900px) 340px, 330px" width="720" height="742" loading="lazy" decoding="async" alt="Proprietário do salão sorrindo, de boné e avental, dentro do salão">
+                    <figcaption>tradição desde 2014</figcaption>
+                </figure>
+
+                <div class="historia-texto">
+                    <p>
+                        Fundado em <strong>2014</strong>, o Salão de Beleza do Trabalhador nasceu com uma proposta simples:
+                        oferecer cortes masculinos e femininos bem feitos, em um espaço limpo, organizado e com preço justo
+                        para a comunidade local.
+                    </p>
+                    <p>
+                        Aqui você é atendido diretamente pelo dono, um profissional com anos de estrada, sempre de bom humor
+                        e pronto para uma boa resenha enquanto cuida do seu visual. Por trabalhar sozinho, o foco é 100% na
+                        qualidade de cada corte e na agilidade para quem chega.
+                    </p>
+
+                    <ul class="lista-check">
+                        <li>Ambiente climatizado / acolhedor</li>
+                        <li>Atendimento masculino e feminino</li>
+                        <li>Sem espera de horário marcado</li>
+                        <li>Preços acessíveis o ano todo</li>
+                        <li>Espaço novo, mais amplo e aconchegante</li>
+                        <li>Aceitamos cartão e Pix</li>
+                    </ul>
+
+                    <p class="cortesia">
+                        <strong>Cortesia da casa:</strong> o "pau do barbeiro", cachacinha de cravo, canela e rapadura, por conta do salão
+                        (somente para maiores de 18 anos). Tem também refrigerante e cerveja gelada.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 4. SERVIÇOS E PREÇOS =====
+             MANUTENÇÃO: para mudar um preço, altere os DOIS lugares do item:
+             data-preco="..." (valor usado na soma) e o texto visível "R$ ..." (o que o cliente lê). -->
+        <section class="secao pano" id="servicos">
+            <header class="secao-titulo">
+                <p class="rabisco">valores transparentes</p>
+                <h2>Serviços e tabela de preços</h2>
+            </header>
+
+            <form class="tabela" id="tabelaPrecos">
+                <label class="item destaque-item">
+                    <input type="checkbox" name="servico" data-preco="25">
+                    <span class="item-info">
+                        <span class="item-nome">Corte masculino <em class="selo">Mais procurado</em></span>
+                        <span class="item-desc">Qualquer estilo de corte: social, degradê, navalhado, tesoura ou máquina.</span>
+                    </span>
+                    <span class="item-pontos"></span>
+                    <span class="item-preco">R$ 25,00</span>
+                </label>
+
+                <label class="item">
+                    <input type="checkbox" name="servico" data-preco="50">
+                    <span class="item-info">
+                        <span class="item-nome">Corte feminino</span>
+                        <span class="item-desc">Cortes retos, repicados, pontas e renovação do visual.</span>
+                    </span>
+                    <span class="item-pontos"></span>
+                    <span class="item-preco"><small>a partir de</small> R$ 50,00</span>
+                </label>
+
+                <label class="item">
+                    <input type="checkbox" name="servico" data-preco="35">
+                    <span class="item-info">
+                        <span class="item-nome">Barba / acabamento</span>
+                        <span class="item-desc">Alinhamento na navalha, desenho de barba e acabamento.</span>
+                    </span>
+                    <span class="item-pontos"></span>
+                    <span class="item-preco"><small>a partir de</small> R$ 35,00</span>
+                </label>
+                <div class="total">
+                    <span>Total dos serviços marcados</span>
+                    <strong id="totalValor">R$ 0,00</strong>
+                </div>
+            </form>
+
+            <p class="nota">
+                * Formas de pagamento: Cartão e Pix.
+                <strong>Atendimento por ordem de chegada.</strong>
+            </p>
+        </section>
+
+        <!-- ===== 5. VÍDEO (reprodução sob demanda, controlada pelo script.js) ===== -->
+        <section class="secao papel" id="video">
+            <header class="secao-titulo">
+                <p class="rabisco">dá o play!</p>
+                <h2>Conheça o salão por dentro</h2>
+                <p>O próprio dono apresenta o espaço novo, a fachada e como chegar. Dá para ver tudo antes de passar por aqui.</p>
+            </header>
+
+            <div class="video-area">
+                <figure class="celular">
+                    <video id="videoSalao" playsinline preload="none" poster="img/capa.webp">
+                        <source src="img/apresentacao.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo. Mande uma mensagem no WhatsApp (61) 9 9878-9868 para saber mais.
+                    </video>
+                    <button class="video-play" id="videoPlay" type="button">
+                        <span class="video-play-icone"></span>
+                        <span class="video-play-texto">assistir</span>
+                    </button>
+                </figure>
+
+                <div class="video-texto">
+                    <h3>O que você vai ver</h3>
+                    <ul class="lista-check lista-uma">
+                        <li>A fachada e como achar o salão</li>
+                        <li>O espaço novo, amplo e aconchegante</li>
+                        <li>O dono atendendo, de perto</li>
+                        <li>A cortesia da casa</li>
+                    </ul>
+                    <p>Gostou? É só chegar: sem hora marcada, por ordem de chegada.</p>
+
+                    <a class="botao botao-zap" href="https://wa.me/5561998789868?text=Ol%C3%A1!%20Vi%20o%20v%C3%ADdeo%20do%20sal%C3%A3o%20e%20queria%20saber%20se%20est%C3%A1%20aberto%20agora." target="_blank" rel="noopener noreferrer">
+                        Chamar no WhatsApp
+                    </a>
+                    <a class="botao botao-ghost" href="#local">Ver como chegar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 6. DIFERENCIAIS ===== -->
+        <section class="secao pano" id="diferenciais">
+            <header class="secao-titulo">
+                <p class="rabisco">por que escolher o salão?</p>
+                <h2>Simplicidade, respeito e qualidade</h2>
+                <p>
+                    Tradição e atendimento direto com quem entende do assunto. Aqui não precisa marcar horário:
+                    <strong>é chegar, sentar na cadeira e sair no estilo</strong> com um valor que cabe no seu bolso.
+                </p>
+            </header>
+
+            <div class="cartoes">
+                <article class="cartao">
+                    <h3>Desde 2014</h3>
+                    <p>Mais de uma década de história e experiência atendendo os moradores e trabalhadores da região.</p>
+                </article>
+
+                <article class="cartao">
+                    <h3>Ordem de chegada</h3>
+                    <p>Chegou, cortou. Não trabalhamos com hora marcada para evitar atrasos e facilitar sua rotina.</p>
+                </article>
+
+                <article class="cartao">
+                    <h3>Preço de trabalhador</h3>
+                    <p>Valores justos e acessíveis para cortes masculinos e femininos, sem cobranças surpresa.</p>
+                </article>
+
+                <article class="cartao">
+                    <h3>Atendimento direto</h3>
+                    <p>Atendido diretamente pelo proprietário, com boa conversa, bom humor e foco total no seu corte.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== 7. HORÁRIOS E LOCAL =====
+             MANUTENÇÃO: horários também ficam em script.js (HORARIOS) e no JSON-LD do <head>.
+             O data-dias de cada linha usa 0 = domingo ... 6 = sábado. -->
+        <section class="secao escuro" id="local">
+            <header class="secao-titulo">
+                <p class="rabisco">venha fazer uma visita</p>
+                <h2>Horários e localização</h2>
+            </header>
+
+            <div class="blocos">
+                <article class="bloco">
+                    <h3>Horário de funcionamento</h3>
+                    <ul class="horarios" id="listaHorarios">
+                        <li data-dias="1,2,3,4,5"><span>Segunda a Sexta</span> <b>08h às 19h</b></li>
+                        <li data-dias="6"><span>Sábado</span> <b>08h às 18h</b></li>
+                        <li data-dias="0"><span>Domingo</span> <b>Fechado</b></li>
+                    </ul>
+                    <p class="bloco-nota"><br>Atendimento exclusivamente por ordem de chegada.</p>
+                </article>
+
+                <article class="bloco">
+                    <h3>Fale conosco</h3>
+                    <p>Tem alguma dúvida se o salão está aberto agora ou quer pedir a localização exata? Mande uma mensagem!</p>
+                    <p class="telefone-rotulo">Telefone / WhatsApp</p>
+                    <p class="telefone">(61) 9 9878-9868</p>
+
+                    <div class="botoes-lado">
+                        <a class="botao botao-pequeno botao-zap" href="https://wa.me/5561998789868?text=Ol%C3%A1!%20Gostaria%20de%20saber%20se%20o%20sal%C3%A3o%20est%C3%A1%20aberto%20agora." target="_blank" rel="noopener noreferrer">
+                            WhatsApp
+                        </a>
+                        <button class="botao botao-pequeno botao-copiar" id="botaoCopiar" type="button">Copiar número</button>
+                    </div>
+                    <p class="bloco-nota">Obs.: canal apenas para informações (não fazemos agendamento).</p>
+                </article>
+
+                <article class="bloco">
+                    <h3>Onde estamos</h3>
+                    <p class="endereco">SCLRN 706, Bloco D, Loja 17<br>Asa Norte - Brasília - DF</p>
+                    <img class="foto-fachada" src="img/fachada.webp" srcset="img/fachada.webp 1100w, img/fachada-1408.webp 1408w" sizes="(min-width: 1500px) 18vw, (max-width: 640px) 100vw, 360px" width="1100" height="588" loading="lazy" decoding="async" alt='Fachada do salão com a placa azul "Corte masculino R$ 25,00" e o proprietário na porta'>
+
+                    <a class="botao botao-mapa" href="https://www.google.com/maps/search/?api=1&query=SCLRN+706+Bloco+D+Loja+17+Bras%C3%ADlia+DF" target="_blank" rel="noopener noreferrer">
+                        Abrir no Google Maps
+                    </a>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== 8. RODAPÉ ===== -->
+    <footer class="rodape">
+        <p class="rodape-direitos">&copy; 2026 <strong>Salão de Beleza do Trabalhador</strong>. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Único script do site (sem bibliotecas externas) -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1330 @@
+/* =====================================================================
+   SALÃO DE BELEZA DO TRABALHADOR - Folha de estilos
+
+   ÍNDICE
+    1. Variáveis e Reset
+    2. Cabeçalho e Menu
+    3. Hero (placa de preço e status aberto/fechado)
+    4. Faixa do barbeiro
+    5. Seções (base e títulos)
+    6. O Salão (história)
+    7. Serviços e Preços
+    8. Vídeo
+    9. Diferenciais (cartões)
+   10. Horários e Local
+   11. Botões
+   12. Rodapé
+   13. Responsivo (1100 · 900 · 700 · 640 · 480 · 400)
+   14. Acessibilidade (menos animação)
+
+   COMO ALTERAR O VISUAL: cores, fontes e medidas principais ficam em
+   :root (seção 1). Troque ali e o site inteiro acompanha.
+   Preços e horários NÃO ficam aqui: veja index.html (tabela de preços,
+   horários e JSON-LD) e script.js (bloco CONFIGURAÇÃO).
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. VARIÁVEIS E RESET
+   ===================================================================== */
+:root {
+    /* Cores principais */
+    --cor-azul-noite: #162033;        /* fundo do site, topo e hero */
+    --cor-grafite: #131426;           /* seção escura e botão do mapa */
+    --cor-vinho: #740a0c;             /* destaque: preços, rabiscos, botão play */
+    --cor-vermelho: #e5483f;          /* destaque claro e status "fechado" */
+    --cor-verde: #1f9d63;             /* WhatsApp e status "aberto" */
+    --cor-dourado: #fcd96a;           /* horários e endereço */
+    --cor-papel: #d2d7e9;             /* fundo das seções claras */
+    --cor-pano: #c6cfe2;              /* fundo das seções alternadas */
+    --cor-branco: #fff;
+
+    /* Textos */
+    --cor-texto: #131426cf;           /* texto principal (sobre fundo claro) */
+    --cor-texto-suave: #1e222ecf;     /* descrições e textos secundários */
+    --cor-cinza-claro: #ddd;          /* links do menu e botão copiar */
+    --cor-cinza-bloco: #c9c1bb;       /* texto dentro dos blocos escuros */
+    --cor-cinza-medio: #8d827b;       /* notas e texto do rodapé */
+    --cor-creme: #f6e7b4;             /* "Aceitamos cartão e Pix" */
+    --cor-status: #e2e8f0;            /* texto da pílula de status */
+
+    /* Superfícies e bordas */
+    --cor-bloco: #1e222e;             /* cartões escuros de Horários e Local */
+    --cor-topo-rolagem: #1e222eea;    /* topo depois de rolar (desktop) */
+    --cor-topo-translucido: #1e222ec5;/* topo/menu no celular e tablet */
+    --cor-azul-noite-50: #1620337f;   /* linha inferior do topo */
+    --cor-brilho: #c6cfe23e;          /* brilho atrás do preço no hero */
+    --cor-borda-escura: #3a322e;
+    --cor-borda-copiar: #5a4f49;
+    --cor-borda-horario: #332b27;
+    --cor-rodape: #0b0908;
+    --cor-faixa-fundo: #fffffffb;     /* faixa do barbeiro */
+    --cor-listra: #b81d24;            /* listra vermelha da faixa */
+    --cor-tesoura-faixa: #f08a84;
+    --cor-selo: #e5473f9c;            /* selo "Mais procurado" */
+    --cor-neutra: #888;               /* bolinha de status (antes de conferir) */
+
+    /* Fontes (carregadas do Google Fonts no index.html) */
+    --fonte-texto: "Inter", Arial, sans-serif;
+    --fonte-titulo: "Oswald", "Arial Narrow", sans-serif;
+    --fonte-manuscrita: "Caveat", "Comic Sans MS", cursive;
+
+    /* Medidas principais (em rem: acompanham o zoom e as telas grandes) */
+    --largura-menu: 73.75rem;
+    --largura-conteudo: 65rem;
+    --raio: 0.375rem;
+    --raio-pilula: 3.125rem;
+    --sombra-cartao: 0.375rem 0.375rem 1.25rem rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+}
+
+/* Telas grandes e TVs: a partir de 93.75rem o site inteiro cresce junto com a tela
+   (tudo abaixo está em rem). Até 120rem fica em 106%; acima disso cresce de forma
+   proporcional, com teto de 2.5rem (2,5x) para 6K/8K, e a regra de altura (vh)
+   evita que telas ultrawide fiquem gigantes. */
+@media (min-width: 93.75rem) {
+    html {
+        font-size: 106%;
+        font-size: clamp(106%, min(.883vw, 1.57vh), 2.5rem);
+    }
+}
+
+body {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--cor-texto);
+    background: var(--cor-azul-noite);
+}
+
+h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin: 0;
+}
+
+a { color: inherit; }
+
+/* Imagens e vídeos nunca passam da largura da tela */
+img, video { max-width: 100%; }
+
+/* Texto só para leitores de tela e buscadores (ex.: <h1> da página): não altera o layout */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =====================================================================
+   2. CABEÇALHO E MENU
+   ===================================================================== */
+.topo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: var(--cor-azul-noite);
+    border-bottom: 2px solid var(--cor-azul-noite-50);
+    transition: box-shadow .3s ease, background .3s ease;
+}
+
+/* Classe .rolou colocada pelo JavaScript ao rolar a página */
+.topo.rolou {
+    background: var(--cor-topo-rolagem);   /* sem blur: um pouco mais opaco para o texto não vazar por trás */
+    box-shadow: 0 0.375rem 1.125rem rgba(22, 32, 51, 0.357);
+}
+
+.menu {
+    max-width: var(--largura-menu);
+    margin: 0 auto;
+    padding: 0.625rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    color: var(--cor-branco);
+}
+
+.logo-img {
+    width: 3.75rem;
+    height: auto;
+}
+
+.logo-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo-texto small {
+    font-size: .6rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .75;
+}
+
+.logo-texto strong {
+    font-family: var(--fonte-titulo);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.menu-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 3.125rem;
+}
+
+.menu-lista a {
+    color: var(--cor-cinza-claro);
+    text-decoration: none;
+    font-size: .9rem;
+    padding: 0.375rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+}
+
+.menu-lista a:hover {
+    color: var(--cor-branco);
+    border-color: var(--cor-vinho);
+}
+
+.menu-zap {
+    display: inline-block;
+    padding: 0.75rem 1.375rem;
+    background: var(--cor-verde);
+    color: var(--cor-branco);
+    border-radius: var(--raio-pilula);
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .15s ease, filter .2s ease;
+}
+
+.menu-zap:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* Botão hambúrguer: escondido no desktop (aparece em até 900px, seção 13) */
+.menu-toggle { display: none; }
+
+
+/* =====================================================================
+   3. HERO (placa de preço e status aberto/fechado)
+   ===================================================================== */
+.hero {
+    margin-top: 4.25rem;
+    background: radial-gradient(ellipse at 50% 120%, var(--cor-brilho), transparent 60%), var(--cor-azul-noite);
+    color: var(--cor-branco);
+    text-align: center;
+    padding: 3.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.placa {
+    max-width: 70rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 18.75rem 23.75rem 17.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 2.75rem;
+}
+
+.placa-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.placa-logo img {
+    width: 100%;
+    max-width: 18.75rem;
+    height: auto;
+    filter: drop-shadow(0 0.375rem 0.875rem rgba(0, 0, 0, .35));
+}
+
+.placa-centro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.placa-preco-img {
+    width: 100%;
+    max-width: 23.75rem;
+    height: auto;
+    margin: 0 auto;
+}
+
+.placa-pagamento {
+    margin: 1.125rem 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--cor-creme);
+}
+
+.placa-foto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.placa-espelho {
+    width: 16.875rem;
+    height: 21.5625rem;
+    border-radius: 50%;
+    outline: 3px solid rgba(255, 255, 255, .25);
+    overflow: hidden;
+}
+
+.placa-espelho img {
+    display: block;
+    object-fit: cover;
+    object-position: 50% 22%;
+    /* 112% centralizado = zoom de 1.12, sem criar camada de transform */
+    position: relative;
+    top: -6%;
+    left: -6%;
+    width: 112%;
+    height: 112%;
+    max-width: none;
+}
+
+/* Pílula "Aberto agora / Fechado agora" (texto e classes .aberto/.fechado vêm do script.js) */
+.status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem 0.75rem;
+    margin: 1.75rem 0 0;
+    padding: 0.5rem 1.25rem;
+    border: 1px dashed rgba(255, 255, 255, .28);
+    border-radius: var(--raio-pilula);
+    font-size: .85rem;
+    color: var(--cor-status);
+}
+
+.status-linha {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 600;
+    color: var(--cor-branco);
+}
+
+.status-extra { opacity: .85; }
+
+.status-bolinha {
+    position: relative;
+    width: 0.625rem;
+    height: 0.625rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--cor-neutra);
+}
+
+.status.aberto .status-bolinha {
+    background: var(--cor-verde);
+}
+
+.status.aberto .status-bolinha::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 50%;
+    background: rgba(31, 157, 99, .7);
+    animation: pulsar 1.8s infinite;
+}
+
+.status.fechado .status-bolinha {
+    background: var(--cor-vermelho);
+}
+
+@keyframes pulsar {
+    0%   { transform: scale(1); opacity: 1; }
+    70%  { transform: scale(3); opacity: 0; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+
+/* =====================================================================
+   4. FAIXA DO BARBEIRO
+   Listras (em cima e embaixo) e palavras correndo para o lado.
+   As listras são uma faixa 1 ciclo mais larga que a tela, deslocada só com
+   transform (feito na GPU, sem repintar a cada quadro). Cada ciclo mede 6rem
+   na horizontal e a animação anda exatamente 6rem, por isso fecha sem emenda.
+   ===================================================================== */
+.faixa-barbeiro {
+    position: relative;
+    overflow: hidden;
+    padding: 1.125rem 0;
+    background: var(--cor-faixa-fundo);
+    color: var(--cor-vinho);
+}
+
+.faixa-barbeiro::before,
+.faixa-barbeiro::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: calc(100% + 6rem);
+    height: .625rem;
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--cor-listra) 0 1.06066rem,
+        var(--cor-branco) 1.06066rem 2.12132rem,
+        var(--cor-azul-noite) 2.12132rem 3.18198rem,
+        var(--cor-branco) 3.18198rem 4.24264rem
+    ) 0 0 / 6rem .625rem repeat-x;
+    animation: faixa-correr 4s linear infinite;
+}
+
+.faixa-barbeiro::before { top: 0; }
+.faixa-barbeiro::after  { bottom: 0; }
+
+@keyframes faixa-correr {
+    to { transform: translate3d(-6rem, 0, 0); }
+}
+
+/* O JavaScript marca a faixa com .fora quando ela sai da tela: animação pausa e poupa a TV */
+.faixa-barbeiro.fora::before,
+.faixa-barbeiro.fora::after,
+.faixa-barbeiro.fora .faixa-trilho {
+    animation-play-state: paused;
+}
+
+.faixa-trilho {
+    display: flex;
+    width: max-content;
+    animation: palavras-correr 45s linear infinite;
+}
+
+.faixa-grupo {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.faixa-grupo li {
+    display: flex;
+    align-items: center;
+    font-family: var(--fonte-titulo);
+    font-size: 1.25rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.faixa-grupo li::after {
+    content: "✂";
+    margin: 0 1.875rem;
+    font-size: .9rem;
+    color: var(--cor-tesoura-faixa);
+}
+
+@keyframes palavras-correr {
+    to { transform: translateX(-50%); }
+}
+
+
+/* =====================================================================
+   5. SEÇÕES (base e títulos)
+   ===================================================================== */
+.secao {
+    padding: 4.5rem 1.25rem;
+}
+
+.secao > * {
+    max-width: var(--largura-conteudo);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.papel { background-color: var(--cor-papel); }
+
+.pano { background: var(--cor-pano); }
+
+.escuro {
+    background: var(--cor-grafite);
+    color: var(--cor-branco);
+}
+
+.secao-titulo {
+    text-align: center;
+    margin-bottom: 2.75rem;
+}
+
+.secao-titulo h2 {
+    font-size: 2.3rem;
+}
+
+.secao-titulo p:last-child {
+    max-width: 38.75rem;
+    margin: 0.875rem auto 0;
+    color: var(--cor-texto-suave);
+}
+
+.rabisco {
+    font-family: var(--fonte-manuscrita);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cor-vinho);
+    margin: 0 0 0.25rem;
+    transform: rotate(-1.5deg);
+}
+
+.escuro .rabisco {
+    color: var(--cor-vermelho);
+}
+
+
+/* =====================================================================
+   6. O SALÃO (história)
+   ===================================================================== */
+.historia {
+    display: grid;
+    grid-template-columns: 20.625rem 1fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.polaroide {
+    margin: 0;
+    background: var(--cor-branco);
+    padding: 0.875rem 0.875rem 0.75rem;
+    box-shadow: 0 0.625rem 1.5rem rgba(0, 0, 0, .25);
+    position: relative;
+}
+
+.polaroide::before {
+    content: "";
+    position: absolute;
+    top: -0.875rem;
+    left: 50%;
+    width: 5.625rem;
+    height: 1.75rem;
+    background: rgba(241, 196, 67, .75);
+    transform: translateX(-50%) rotate(2deg);
+}
+
+.polaroide img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.polaroide figcaption {
+    margin-top: 0.625rem;
+    text-align: center;
+    font-family: var(--fonte-manuscrita);
+    font-size: 1.5rem;
+    color: var(--cor-texto);
+}
+
+.historia-texto p {
+    color: var(--cor-texto-suave);
+}
+
+.lista-check {
+    list-style: none;
+    margin: 1.375rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem 1.25rem;
+    font-size: .9rem;
+}
+
+.lista-check li {
+    padding-left: 1.625rem;
+    position: relative;
+}
+
+.lista-check li::before {
+    content: "✂";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--cor-vinho);
+}
+
+.cortesia {
+    margin-top: 1.375rem;
+    padding: 0.75rem 1rem;
+    font-size: .88rem;
+    background: rgba(155, 28, 28, .08);
+    border-left: 0.25rem solid var(--cor-vinho);
+}
+
+
+/* =====================================================================
+   7. SERVIÇOS E PREÇOS
+   ===================================================================== */
+.tabela {
+    max-width: 45rem;
+    margin: 0 auto;
+    background: var(--cor-branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-cartao);
+    padding: 0.625rem 1.5rem 1.25rem;
+}
+
+.item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 1.125rem 0;
+    border-bottom: 1px dashed var(--cor-pano);
+    cursor: pointer;
+}
+
+.item input {
+    accent-color: var(--cor-vinho);
+    width: 1.125rem;
+    height: 1.125rem;
+    align-self: center;
+    cursor: pointer;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    max-width: 62%;
+}
+
+.item-nome {
+    font-family: var(--fonte-titulo);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+}
+
+.item-desc {
+    font-size: .82rem;
+    color: var(--cor-texto-suave);
+}
+
+.item-pontos {
+    flex: 1;
+    border-bottom: 2px dotted var(--cor-papel);
+    transform: translateY(-0.3125rem);
+    min-width: 1.25rem;
+}
+
+.item-preco {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    color: var(--cor-vinho);
+    white-space: nowrap;
+    text-align: right;
+}
+
+.item-preco small {
+    display: block;
+    font-size: .65rem;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+    letter-spacing: .06em;
+}
+
+.destaque-item {
+    background: rgba(155, 28, 28, .04);
+}
+
+.selo {
+    font-style: normal;
+    font-family: var(--fonte-texto);
+    font-size: .62rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    background: var(--cor-selo);
+    color: var(--cor-branco);
+    padding: 2px 0.5rem;
+    border-radius: 1.25rem;
+    vertical-align: middle;
+    margin-left: 0.375rem;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 1.125rem;
+    padding-top: 0.875rem;
+    border-top: 3px double var(--cor-texto);
+    font-family: var(--fonte-titulo);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.total strong {
+    font-size: 1.8rem;
+    color: var(--cor-vinho);
+}
+
+.nota {
+    max-width: 45rem;
+    margin-top: 1.375rem;
+    font-size: .8rem;
+    color: var(--cor-texto-suave);
+}
+
+
+/* =====================================================================
+   8. VÍDEO
+   A página abre só com a capa (fundo do card) e o botão de Play.
+   O vídeo só aparece depois do clique (classe .tocando, colocada pelo script.js).
+   ===================================================================== */
+.video-area {
+    display: grid;
+    grid-template-columns: 21.25rem 1fr;
+    gap: 4rem;
+    align-items: center;
+    justify-content: center;
+    max-width: 51.25rem;
+}
+
+.celular {
+    position: relative;
+    margin: 0 auto;
+    width: 18.75rem;
+    height: 33.125rem;
+    /* A capa fica no fundo do card: aparece quando o vídeo é escondido fora da tela */
+    background: var(--cor-grafite) url("img/capa.webp") center / cover no-repeat;
+    border-radius: 2.125rem;
+    box-shadow: var(--sombra-cartao);
+    overflow: hidden;
+}
+
+.celular video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1.375rem;
+    visibility: hidden;
+}
+
+.celular.tocando video {
+    visibility: visible;
+    cursor: pointer;
+}
+
+.video-play {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border: 0;
+    border-radius: 1.375rem;
+    background: rgba(20, 17, 16, .28);
+    color: var(--cor-branco);
+    cursor: pointer;
+    transition: opacity .25s ease, background .25s ease;
+}
+
+.video-play:hover {
+    background: rgba(20, 17, 16, .1);
+}
+
+.video-play.escondido {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.video-play-icone {
+    width: 4.875rem;
+    height: 4.875rem;
+    border-radius: 50%;
+    background: var(--cor-vinho);
+    border: 3px solid var(--cor-branco);
+    box-shadow: 0.25rem 0.25rem 0 rgba(0, 0, 0, .45);
+    position: relative;
+    transition: transform .2s ease;
+}
+
+.video-play:hover .video-play-icone {
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.video-play-icone::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 53%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 0.875rem 0 0.875rem 1.4375rem;
+    border-color: transparent transparent transparent var(--cor-branco);
+}
+
+.video-play-texto {
+    font-family: var(--fonte-manuscrita);
+    font-size: 1.7rem;
+    text-shadow: 0 2px 0.375rem rgba(0, 0, 0, .7);
+}
+
+.video-texto h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.875rem;
+}
+
+.video-texto p {
+    color: var(--cor-texto-suave);
+    margin: 1.125rem 0;
+}
+
+.lista-uma {
+    grid-template-columns: 1fr;
+}
+
+.video-texto .botao {
+    max-width: 18.75rem;
+}
+
+
+/* =====================================================================
+   9. DIFERENCIAIS (cartões)
+   ===================================================================== */
+.cartoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.375rem;
+}
+
+.cartao {
+    position: relative;
+    background: var(--cor-branco);
+    border-radius: var(--raio);
+    padding: 1.625rem 1.25rem 1.375rem;
+    box-shadow: var(--sombra-cartao);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cartao:hover {
+    transform: translateY(-0.25rem);
+}
+
+.cartao h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.cartao p {
+    margin: 0;
+    font-size: .9rem;
+    color: var(--cor-texto-suave);
+}
+
+
+/* =====================================================================
+   10. HORÁRIOS E LOCAL
+   ===================================================================== */
+.blocos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.375rem;
+}
+
+.bloco {
+    background: var(--cor-bloco);
+    border: 1px solid var(--cor-borda-escura);
+    border-radius: var(--raio);
+    padding: 1.625rem 1.375rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.bloco h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.bloco p {
+    margin: 0;
+    font-size: .9rem;
+    color: var(--cor-cinza-bloco);
+}
+
+.bloco-nota {
+    font-size: .75rem;
+    color: var(--cor-cinza-medio);
+    margin-top: 0.75rem;
+}
+
+.horarios {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.horarios li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5625rem 0.625rem;
+    margin: 0 -0.625rem;
+    border-bottom: 1px solid var(--cor-borda-horario);
+    font-size: .9rem;
+    color: var(--cor-cinza-bloco);
+}
+
+.horarios b {
+    color: var(--cor-dourado);
+    font-weight: 600;
+}
+
+/* Classe .hoje colocada pelo script.js no dia da semana atual */
+.horarios li.hoje {
+    background: rgba(229, 72, 63, .15);
+    color: var(--cor-branco);
+    border-radius: 0.25rem;
+}
+
+.horarios li.hoje span::after {
+    content: " (hoje)";
+    font-family: var(--fonte-manuscrita);
+    font-size: 1.1rem;
+    color: var(--cor-vermelho);
+}
+
+.telefone-rotulo {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-top: 0.625rem;
+}
+
+.telefone {
+    font-family: var(--fonte-titulo);
+    font-size: 1.7rem;
+    color: var(--cor-branco);
+    margin-bottom: 0.5rem;
+}
+
+.endereco {
+    color: var(--cor-dourado);
+}
+
+.foto-fachada {
+    width: 100%;
+    height: 9.375rem;
+    object-fit: cover;
+    object-position: 50% 45%;
+    border-radius: var(--raio);
+    margin: 0.625rem 0 0.25rem;
+    border: 2px solid var(--cor-borda-escura);
+}
+
+
+/* =====================================================================
+   11. BOTÕES
+   ===================================================================== */
+.botao {
+    display: block;
+    width: 100%;
+    margin-top: 0.625rem;
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-radius: var(--raio);
+    font-family: var(--fonte-texto);
+    font-size: .9rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .15s ease, filter .2s ease;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.botao-zap {
+    background: var(--cor-verde);
+    color: var(--cor-branco);
+}
+
+.botao-ghost {
+    background: transparent;
+    color: var(--cor-texto);
+    border: 2px solid var(--cor-texto);
+}
+
+.botao-copiar {
+    background: transparent;
+    color: var(--cor-cinza-claro);
+    border: 1px solid var(--cor-borda-copiar);
+}
+
+.botoes-lado {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.625rem;
+}
+
+.botao-pequeno {
+    flex: 1;
+    margin-top: 0;
+    padding: 0.5625rem 0.5rem;
+    font-size: .8rem;
+}
+
+.botao-mapa {
+    background: var(--cor-branco);
+    color: var(--cor-grafite);
+    margin-top: auto;
+}
+
+
+/* =====================================================================
+   12. RODAPÉ
+   Apenas os direitos autorais do salão. Tudo em rem, então acompanha o zoom das telas grandes (até 8K).
+   ===================================================================== */
+.rodape {
+    background: var(--cor-rodape);
+    color: var(--cor-cinza-medio);
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+}
+
+.rodape p {
+    max-width: 60rem;
+    margin: 0 auto;
+    text-wrap: balance;               /* quebra de linha equilibrada no celular */
+}
+
+.rodape-direitos {
+    font-size: .95rem;
+    color: var(--cor-cinza-bloco);
+}
+
+.rodape-direitos strong {
+    color: var(--cor-branco);
+    font-family: var(--fonte-titulo);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+
+/* =====================================================================
+   13. RESPONSIVO
+   Pontos de quebra: 1100 (notebook pequeno) · 900 (tablet) · 700 (placa
+   empilhada) · 640 (celular grande) · 480 e 400 (celular pequeno).
+   Obs.: variáveis CSS não funcionam dentro de @media, por isso os valores
+   dos pontos de quebra ficam escritos aqui.
+   ===================================================================== */
+
+/* ---------- Notebook pequeno ---------- */
+@media (max-width: 1100px) {
+    .placa {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, .9fr);
+        gap: 28px;
+    }
+    .placa-espelho {
+        width: 100%;
+        max-width: 270px;
+        height: auto;
+        aspect-ratio: 270 / 345;
+    }
+    .menu-lista { gap: 28px; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+    html { scroll-padding-top: 64px; }
+
+    /* Menu vira botão hambúrguer */
+    .menu {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px;
+    }
+    .logo { justify-self: start; }
+    .menu-zap { justify-self: center; }
+    .menu-toggle { justify-self: end; }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0 11px;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, .25);
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    .menu-toggle span {
+        display: block;
+        height: 2px;
+        background: var(--cor-branco);
+        border-radius: 2px;
+        transition: transform .25s ease, opacity .2s ease;
+    }
+    .menu-aberto .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-aberto .menu-toggle span:nth-child(2) { opacity: 0; }
+    .menu-aberto .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Desfoque no fundo do topo (em pseudo-elemento, para a lista também desfocar) */
+    .topo.rolou { background: var(--cor-topo-translucido); }
+    .topo::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: -1;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* Lista colada no topo, com a mesma transparência do menu do desktop */
+    .menu-lista {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 6px 16px 12px;
+        background: var(--cor-topo-translucido);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 14px 24px rgba(22, 32, 51, .35);
+    }
+    .menu-aberto .menu-lista { display: flex; }
+    .topo.menu-aberto {
+        background: var(--cor-topo-translucido);
+        border-bottom-color: transparent;
+    }
+
+    .menu-lista li + li { border-top: 1px solid rgba(255, 255, 255, .12); }
+    .menu-lista a {
+        display: block;
+        padding: 14px 4px;
+        font-size: 1rem;
+        border-bottom: 0;
+    }
+
+    .hero { margin-top: 62px; padding: 40px 20px; }
+
+    /* Placa do topo: continua em 3 colunas (logo, 25, foto), só menor */
+    .placa { gap: 20px; }
+    .placa-logo img { max-width: 100%; }
+    .placa-preco-img { max-width: 100%; }
+    .status { margin-top: 20px; }
+
+    .secao { padding: 56px 20px; }
+    .secao-titulo { margin-bottom: 32px; }
+    .secao-titulo h2 { font-size: clamp(1.6rem, 5vw, 2.1rem); }
+
+    /* História */
+    .historia {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .polaroide { max-width: 340px; margin: 0 auto; }
+
+    /* Vídeo */
+    .video-area {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        justify-items: center;
+    }
+    .video-texto { max-width: 480px; width: 100%; }
+    .video-texto .botao { max-width: none; }
+
+    /* Cartões 2 x 2 */
+    .cartoes { grid-template-columns: repeat(2, 1fr); }
+
+    /* Horários e local */
+    .blocos { grid-template-columns: repeat(2, 1fr); }
+    .blocos .bloco:last-child { grid-column: 1 / -1; }
+    .foto-fachada { height: 220px; }
+}
+
+/* ---------- Placa empilhada (celular): logo, 25, foto ---------- */
+@media (max-width: 700px) {
+    .hero {
+        position: relative;
+        z-index: 0;
+        overflow: hidden;
+        background: var(--cor-azul-noite);   /* o brilho vem do .placa-centro::before */
+    }
+    .placa {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 24px;
+    }
+    .placa-logo img { max-width: 210px; }
+    .placa-preco-img { max-width: 360px; }
+    .placa-espelho { max-width: 240px; }
+
+    /* Mesmo brilho do desktop, mas centrado no preço */
+    .placa-centro { position: relative; width: 100%; }
+    .placa-centro::before {
+        content: "";
+        position: absolute;
+        top: -40%;
+        right: -30%;
+        bottom: -40%;
+        left: -30%;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 50% 50%, var(--cor-brilho), transparent 60%);
+    }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+    body { font-size: .97rem; }
+
+    .logo-img { width: 46px; }
+    .logo-texto strong { font-size: 1.15rem; }
+
+    .hero { padding: 32px 16px; }
+    .placa-pagamento { font-size: .9rem; }
+    /* Pílula de status: duas linhas centralizadas, sem palavra sozinha */
+    .status {
+        flex-direction: column;
+        width: fit-content;
+        max-width: 100%;
+        margin-top: 20px;
+        padding: 10px 22px;
+        gap: 2px;
+        border-radius: 18px;
+        text-align: center;
+        line-height: 1.35;
+    }
+    .status-linha { font-size: .95rem; }
+    .status-extra { font-size: .8rem; }
+
+    .faixa-barbeiro { padding: 15px 0; }
+    .faixa-grupo li { font-size: 1.05rem; }
+    .faixa-grupo li::after { margin: 0 22px; }
+
+    .secao { padding: 44px 16px; }
+    .rabisco { font-size: 1.3rem; }
+
+    .lista-check { grid-template-columns: 1fr; }
+
+    /* Tabela de preços: preço à direita, nome e descrição ocupam o resto */
+    .tabela { padding: 4px 16px 18px; }
+    .item {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 16px 0;
+    }
+    .item input { align-self: flex-start; margin: 3px 0 0; flex-shrink: 0; }
+    .item-info { flex: 1; max-width: none; min-width: 0; }
+    .item-pontos { display: none; }
+    .item-nome { font-size: 1.05rem; }
+    .item-preco { font-size: 1.25rem; padding-top: 1px; }
+    .selo { display: inline-block; margin: 4px 0 0; }
+    .total { gap: 12px; }
+    .total strong { font-size: 1.5rem; white-space: nowrap; }
+
+    /* Vídeo: moldura do celular acompanha a largura da tela */
+    .celular {
+        width: min(300px, 100%);
+        height: auto;
+        aspect-ratio: 300 / 530;
+    }
+
+    .cartoes { grid-template-columns: 1fr; gap: 18px; }
+
+    .blocos { grid-template-columns: 1fr; }
+    .foto-fachada { height: 190px; }
+    .telefone { font-size: 1.5rem; }
+
+    /* Botões fáceis de tocar */
+    .botao { padding: 14px 16px; }
+    .botao-pequeno { padding: 12px 8px; }
+}
+
+/* ---------- Celular pequeno ---------- */
+/* O nome ao lado do logo some para o botão do WhatsApp caber no centro
+   (o nome continua escrito dentro do logo) */
+@media (max-width: 480px) {
+    .logo-texto { display: none; }
+    .logo-img { width: 50px; }
+}
+
+@media (max-width: 400px) {
+    .secao-titulo h2 { font-size: 1.5rem; }
+    .botoes-lado { flex-direction: column; }
+    .botao-pequeno { margin-top: 0; }
+}
+
+
+/* =====================================================================
+   14. ACESSIBILIDADE: MENOS ANIMAÇÃO
+   Quem pede "reduzir movimento" no aparelho não vê nada correndo.
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .faixa-trilho { width: auto; justify-content: center; }
+    .faixa-grupo { flex-wrap: wrap; justify-content: center; row-gap: 6px; }
+    .faixa-grupo + .faixa-grupo { display: none; }
+}
